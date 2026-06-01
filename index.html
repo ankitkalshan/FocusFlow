@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow 🤪 - Ultimate Fun Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-slate-800 font-sans pb-10">
+
+    <header class="glass-panel sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Focus&backgroundColor=c0aede" alt="Mascot" class="w-12 h-12 rounded-full border-2 border-indigo-400 animate-float shadow-lg">
+                <div>
+                    <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Focus<span class="text-indigo-600">Flow</span></h1>
+                    <p class="text-xs text-slate-500 font-medium">Work hard, play harder! 🚀</p>
+                </div>
+            </div>
+            <span class="text-xs bg-indigo-600 text-white px-4 py-1.5 rounded-full font-bold shadow-lg flex items-center gap-1 hover:bg-indigo-500 transition cursor-default animate-pulse">
+                🎮 Fun Mode Active
+            </span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <div class="lg:col-span-1 space-y-6">
+            <div class="glass-panel p-5 rounded-2xl shadow-xl hover:-translate-y-1 transition-transform">
+                <h2 class="text-sm font-bold uppercase text-indigo-600 mb-4 flex items-center gap-2">🎯 Add New Quest</h2>
+                <form id="task-form" class="space-y-3">
+                    <input type="text" id="task-title" required placeholder="What needs doing?" class="w-full px-4 py-2 border-0 ring-1 ring-slate-200 rounded-xl text-sm shadow-inner focus:ring-2 focus:ring-indigo-400 outline-none">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="number" id="task-duration" required placeholder="Mins" value="30" class="w-full px-3 py-2 border-0 ring-1 ring-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-400 outline-none">
+                        <select id="task-energy" class="w-full px-3 py-2 border-0 ring-1 ring-slate-200 rounded-xl text-sm bg-white cursor-pointer focus:ring-2 focus:ring-indigo-400 outline-none">
+                            <option value="1">Chill 😌</option>
+                            <option value="2" selected>Normal 🤔</option>
+                            <option value="3">Sweat 🥵</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <select id="task-type" class="w-full px-3 py-2 border-0 ring-1 ring-slate-200 rounded-xl text-sm bg-white cursor-pointer focus:ring-2 focus:ring-indigo-400 outline-none">
+                            <option value="daily" selected>Daily 📅</option>
+                            <option value="monthly">Monthly 🗓️</option>
+                        </select>
+                        <input type="time" id="task-alarm" class="w-full px-3 py-2 border-0 ring-1 ring-slate-200 rounded-xl text-sm text-slate-500 focus:ring-2 focus:ring-indigo-400 outline-none">
+                    </div>
+                    <button type="submit" class="w-full text-white text-sm font-bold py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 shadow-md active:scale-95 transition-all">
+                        ➕ Add to Board
+                    </button>
+                </form>
+            </div>
+
+            <div class="glass-panel p-5 rounded-2xl shadow-xl hover:-translate-y-1 transition-transform">
+                <h2 class="text-sm font-bold uppercase text-indigo-600 mb-4">🧙‍♂️ Magic Optimizer</h2>
+                <div class="mb-4">
+                    <label class="text-xs font-bold text-slate-500 flex justify-between">Time: <span id="time-val">60m</span></label>
+                    <input type="range" id="time-slider" min="5" max="120" step="5" value="60" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer accent-indigo-600">
+                </div>
+                <div class="mb-4">
+                    <label class="text-xs font-bold text-slate-500 flex justify-between">Energy: <span id="energy-val">Normal</span></label>
+                    <input type="range" id="energy-slider" min="1" max="3" step="1" value="2" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer accent-indigo-600">
+                </div>
+                <button id="algo-btn" class="w-full text-white text-sm font-bold py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 shadow active:scale-95 transition-all">
+                    ✨ Generate Combo
+                </button>
+                <div id="combo-list" class="mt-3 space-y-2 empty:hidden"></div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-6">
+            <div class="glass-panel p-5 rounded-2xl shadow-xl min-h-[250px]">
+                <h3 class="text-md font-extrabold text-slate-800 mb-4 border-b pb-2 flex items-center gap-2">🏃‍♂️ Daily Missions <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Run&backgroundColor=transparent" class="w-6 h-6"></h3>
+                <div id="daily-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="glass-panel p-5 rounded-2xl shadow-xl min-h-[250px]">
+                <h3 class="text-md font-extrabold text-slate-800 mb-4 border-b pb-2 flex items-center gap-2">🐉 Monthly Epics <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Epic&backgroundColor=transparent" class="w-6 h-6"></h3>
+                <div id="monthly-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-1 space-y-6">
+            <div class="glass-panel p-5 rounded-2xl shadow-xl bg-yellow-50/90 hover:-translate-y-1 transition-transform">
+                <h2 class="text-sm font-bold uppercase text-amber-600 mb-2 flex items-center gap-2">📝 Brain Dump</h2>
+                <textarea class="w-full h-32 bg-transparent border-0 ring-1 ring-yellow-200 focus:ring-2 focus:ring-amber-400 rounded-xl p-3 text-sm resize-none shadow-inner text-slate-700 outline-none" placeholder="Type your brilliant ideas here..."></textarea>
+            </div>
+
+            <div class="glass-panel p-5 rounded-2xl shadow-xl bg-pink-50/90 hover:-translate-y-1 transition-transform">
+                <h2 class="text-sm font-bold uppercase text-pink-600 mb-3 flex items-center gap-2">🎂 Special Days</h2>
+                <ul id="special-days-list" class="space-y-2 text-sm font-medium text-slate-700"></ul>
+                <div class="mt-3">
+                    <button id="show-event-form-btn" class="w-full flex justify-center items-center bg-white p-2 rounded-lg shadow-sm border border-dashed border-pink-300 text-slate-400 cursor-pointer hover:bg-pink-100 transition-colors text-xs font-bold">
+                        + Add Event
+                    </button>
+                    <form id="add-event-form" class="hidden flex-col gap-2 mt-2 bg-white p-3 rounded-lg shadow-sm border border-pink-100 animate-pop">
+                        <input type="text" id="event-name" placeholder="Event Name" class="w-full px-2 py-1.5 text-xs border rounded outline-none focus:ring-1 focus:ring-pink-400" required>
+                        <input type="date" id="event-date" class="w-full px-2 py-1.5 text-xs border rounded outline-none focus:ring-1 focus:ring-pink-400" required>
+                        <div class="flex gap-2">
+                            <button type="submit" class="w-full bg-pink-500 text-white text-xs font-bold py-1.5 rounded active:scale-95 transition-all">Save</button>
+                            <button type="button" id="cancel-event-btn" class="w-full bg-slate-200 text-slate-600 text-xs font-bold py-1.5 rounded active:scale-95 transition-all">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="max-w-7xl mx-auto px-4 mt-2">
+        <div class="glass-panel p-6 rounded-2xl shadow-xl text-center">
+            <h2 class="text-2xl font-black text-slate-800 mb-6 border-b pb-2 border-slate-300/50 flex justify-center items-center gap-2">
+                🕹️ Brain Break Zone <span class="animate-bounce">⚡</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center">
+                
+                <div class="game-card flex flex-col items-center bg-gradient-to-br from-white/60 to-white/40 p-4 rounded-2xl shadow-lg border border-white/50 w-full max-w-[220px]">
+                    <h3 class="text-sm font-bold text-indigo-600 mb-3 flex items-center gap-1"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Tic&backgroundColor=transparent" class="w-5 h-5"> Tic-Tac-Toe</h3>
+                    <div class="grid grid-cols-3 gap-1.5 bg-indigo-100 p-2 rounded-xl" id="board">
+                        <div class="tic-tac-cell" onclick="play(this)"></div><div class="tic-tac-cell" onclick="play(this)"></div><div class="tic-tac-cell" onclick="play(this)"></div>
+                        <div class="tic-tac-cell" onclick="play(this)"></div><div class="tic-tac-cell" onclick="play(this)"></div><div class="tic-tac-cell" onclick="play(this)"></div>
+                        <div class="tic-tac-cell" onclick="play(this)"></div><div class="tic-tac-cell" onclick="play(this)"></div><div class="tic-tac-cell" onclick="play(this)"></div>
+                    </div>
+                    <button onclick="resetGame()" class="mt-3 text-[10px] font-bold text-white bg-indigo-500 px-4 py-1.5 rounded-full hover:bg-indigo-600 hover:shadow-lg transition">Reset</button>
+                </div>
+
+                <div class="game-card flex flex-col items-center bg-gradient-to-br from-white/60 to-white/40 p-4 rounded-2xl shadow-lg border border-white/50 w-full max-w-[220px]">
+                    <h3 class="text-sm font-bold text-rose-600 mb-3">Zen Pop 🎯</h3>
+                    <div class="w-full h-[140px] bg-slate-100 rounded-xl relative overflow-hidden shadow-inner border border-slate-200" id="game-area">
+                        <div id="zen-start-msg" class="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-slate-400 pointer-events-none z-0">Click dot to start!</div>
+                        <div id="zen-dot" onclick="moveZenDot(true, event)" class="absolute w-8 h-8 rounded-full bg-rose-500 cursor-pointer shadow-lg hover:scale-110 transition-transform duration-75 z-10" style="top: 50px; left: 80px;"></div>
+                    </div>
+                    <p class="mt-2 text-[10px] font-bold text-slate-500 bg-white/50 px-2 py-1 rounded-lg">Score: <span id="dot-score" class="text-rose-600 font-black">0</span> | Best: <span id="high-score" class="text-indigo-600 font-black">0</span></p>
+                </div>
+
+                <div class="game-card flex flex-col items-center bg-gradient-to-br from-white/60 to-white/40 p-4 rounded-2xl shadow-lg border border-white/50 w-full max-w-[220px]">
+                    <h3 class="text-sm font-bold text-emerald-600 mb-3 flex items-center gap-1">RPS Battle <img src="https://api.dicebear.com/7.x/bottts/svg?seed=RPS&backgroundColor=transparent" class="w-5 h-5"></h3>
+                    <div class="flex gap-3 mb-4 mt-2">
+                        <button class="text-3xl hover:-translate-y-2 hover:scale-125 transition-all drop-shadow-md" onclick="playRPS('✊')">✊</button>
+                        <button class="text-3xl hover:-translate-y-2 hover:scale-125 transition-all drop-shadow-md" onclick="playRPS('✋')">✋</button>
+                        <button class="text-3xl hover:-translate-y-2 hover:scale-125 transition-all drop-shadow-md" onclick="playRPS('✌️')">✌️</button>
+                    </div>
+                    <div id="rps-result" class="text-[11px] font-bold text-slate-600 mt-2 h-12 flex flex-col items-center justify-center bg-emerald-50 w-full rounded-lg border border-emerald-100 transition-colors">
+                        Pick a weapon!
+                    </div>
+                </div>
+
+                <div class="game-card flex flex-col items-center bg-gradient-to-br from-white/60 to-white/40 p-4 rounded-2xl shadow-lg border border-white/50 w-full max-w-[220px]">
+                    <h3 class="text-sm font-bold text-amber-600 mb-3">Reflex Tester ⚡</h3>
+                    <div id="reaction-box" class="w-full h-[100px] bg-gradient-to-r from-rose-400 to-rose-500 rounded-xl cursor-pointer flex items-center justify-center text-white font-bold text-xs shadow-inner transition-all select-none hover:brightness-110" onclick="clickReaction()">
+                        Click to Start
+                    </div>
+                    <p class="mt-3 text-[10px] font-bold text-slate-500 bg-white/50 px-2 py-1 rounded-lg">Best Time: <span id="reaction-best" class="text-amber-600 font-black">--</span> ms</p>
+                </div>
+
+                <div class="game-card flex flex-col items-center bg-gradient-to-br from-white/60 to-white/40 p-4 rounded-2xl shadow-lg border border-white/50 w-full max-w-[220px]">
+                    <h3 class="text-sm font-bold text-sky-600 mb-3">Whack-a-Bot 🔨</h3>
+                    <div class="grid grid-cols-3 gap-1 bg-sky-100 p-2 rounded-xl relative" id="whack-board">
+                        </div>
+                    <div class="w-full flex justify-between items-center mt-3 px-1">
+                        <button onclick="startWhack()" id="whack-btn" class="text-[10px] font-bold text-white bg-sky-500 px-3 py-1 rounded-full hover:bg-sky-600 transition">Start</button>
+                        <p class="text-[10px] font-bold text-slate-500">Score: <span id="whack-score" class="text-sky-600 font-black">0</span></p>
+                    </div>
+                </div>
+
+                <div class="game-card flex flex-col items-center bg-gradient-to-br from-white/60 to-white/40 p-4 rounded-2xl shadow-lg border border-white/50 w-full max-w-[220px]">
+                    <h3 class="text-sm font-bold text-fuchsia-600 mb-3">Color Brain 🎨</h3>
+                    <p class="text-[9px] text-slate-500 mb-1 leading-tight text-center">Click the <b>COLOR</b> of the word, not what it says!</p>
+                    <div id="color-word" class="h-[50px] w-full flex items-center justify-center text-2xl font-black bg-white rounded-lg shadow-inner mb-2 tracking-widest border border-slate-100">
+                        START
+                    </div>
+                    <div class="grid grid-cols-3 gap-1 w-full" id="color-btns">
+                        </div>
+                    <p class="mt-2 text-[10px] font-bold text-slate-500">Streak: <span id="color-score" class="text-fuchsia-600 font-black">0</span></p>
+                </div>
+
+                <div class="game-card flex flex-col items-center bg-gradient-to-br from-white/60 to-white/40 p-4 rounded-2xl shadow-lg border border-white/50 w-full max-w-[220px]">
+                    <h3 class="text-sm font-bold text-teal-600 mb-3">Memory Flip 🎴</h3>
+                    <div class="memory-grid bg-teal-50 p-2 rounded-xl" id="memory-board">
+                        </div>
+                    <button onclick="initMemory()" class="mt-3 text-[10px] font-bold text-white bg-teal-500 px-4 py-1.5 rounded-full hover:bg-teal-600 transition">Reset</button>
+                </div>
+
+                <div class="game-card flex flex-col items-center bg-gradient-to-br from-white/60 to-white/40 p-4 rounded-2xl shadow-lg border border-white/50 w-full max-w-[220px]">
+                    <h3 class="text-sm font-bold text-orange-500 mb-3">Gravity Catch 🍎</h3>
+                    <div id="catch-area" class="w-full h-[140px] bg-slate-100 rounded-xl relative overflow-hidden shadow-inner border border-slate-200 cursor-crosshair" onclick="missCatch(event)">
+                        <div id="catch-start-msg" class="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-slate-400 pointer-events-none z-0">Click Start below!</div>
+                    </div>
+                    <div class="w-full flex justify-between items-center mt-3 px-1">
+                        <button onclick="startCatch()" id="catch-btn" class="text-[10px] font-bold text-white bg-orange-500 px-3 py-1 rounded-full hover:bg-orange-600 transition">Start</button>
+                        <p class="text-[10px] font-bold text-slate-500">Hits: <span id="catch-score" class="text-orange-500 font-black">0</span></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+<footer class="mt-10 glass-panel border-t border-white/30">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+
+        <div class="grid md:grid-cols-3 gap-6">
+
+            <div>
+                <h3 class="text-xl font-bold text-indigo-600">
+                    FocusFlow
+                </h3>
+                <p class="text-sm text-slate-600 mt-2">
+                    A productivity and fun dashboard designed to help users
+                    manage tasks, stay focused, and enjoy brain games.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-slate-800 mb-2">
+                    Quick Links
+                </h3>
+                <ul class="space-y-1 text-sm text-slate-600">
+                    <li>🏠 Home</li>
+                    <li>📅 Daily Missions</li>
+                    <li>🐉 Monthly Epics</li>
+                    <li>🎮 Brain Break Zone</li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-slate-800 mb-2">
+                    Developer
+                </h3>
+                <p class="text-sm text-slate-600">
+                    Designed & Developed by
+                </p>
+                <h4 class="font-bold text-indigo-600 text-lg">
+                    Ankit Kalshan
+                </h4>
+                <p class="text-xs text-slate-500 mt-1">
+                    Frontend Developer | Web Enthusiast
+                </p>
+            </div>
+
+        </div>
+
+        <div class="border-t border-slate-300 mt-6 pt-4 text-center">
+            <p class="text-sm text-slate-600">
+                © 2026 FocusFlow. All Rights Reserved.
+            </p>
+            <p class="text-xs text-slate-500 mt-1">
+                This website belongs to Ankit Kalshan.
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+```
